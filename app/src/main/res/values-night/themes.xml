@@ -1,7 +1,28 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.KarFlex" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <!-- Sama persis dengan values/themes.xml supaya aplikasi tetap terang
+         walaupun HP memakai mode gelap. Folder values-night boleh dihapus. -->
+    <style name="Base.Theme.KarFlex" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/kf_primary</item>
+        <item name="colorOnPrimary">@color/kf_on_primary</item>
+        <item name="colorPrimaryContainer">@color/kf_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/kf_on_primary_container</item>
+
+        <item name="colorSecondary">@color/kf_secondary</item>
+        <item name="colorOnSecondary">@color/kf_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/kf_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/kf_on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/kf_background</item>
+        <item name="android:windowBackground">@color/kf_background</item>
+        <item name="colorSurface">@color/kf_surface</item>
+        <item name="colorSurfaceContainer">@color/kf_surface_container</item>
+        <item name="colorSurfaceVariant">@color/kf_surface_variant</item>
+        <item name="colorOnSurface">@color/kf_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/kf_on_surface_variant</item>
+        <item name="colorOutline">@color/kf_outline</item>
+        <item name="colorOutlineVariant">@color/kf_outline_variant</item>
+        <item name="colorError">@color/kf_danger</item>
+
+        <item name="toolbarStyle">@style/Widget.KarFlex.Toolbar</item>
     </style>
 </resources>

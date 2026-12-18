@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sama dengan values/colors.xml (aplikasi hanya memakai tema terang). -->
+    <color name="kf_rented_card">#FFE9E9</color>
+    <color name="kf_danger">#C92A2A</color>
+</resources>

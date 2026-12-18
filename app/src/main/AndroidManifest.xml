@@ -15,11 +15,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.KarFlex">
 
-        <!-- TODO (Location Page): tambahkan Google Maps API key di sini
+        <!-- GANTI nilai di bawah dengan Google Maps API key (untuk Location Page) -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="API_KEY_KALIAN" />
-        -->
+            android:value="YOUR_API_KEY_HERE" />
 
         <activity
             android:name=".LoginActivity"
@@ -44,6 +43,20 @@
 
         <activity
             android:name=".HomeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".VehicleDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".RentalHistoryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".LocationActivity"
             android:exported="false" />
     </application>
 
