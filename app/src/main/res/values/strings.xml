@@ -33,6 +33,9 @@
     <string name="nav_browse">Browse</string>
     <string name="nav_rental">My Rental</string>
     <string name="nav_profile">Profile</string>
+    <string name="nav_history">History</string>
+    <string name="nav_location">Location</string>
+    <string name="cd_profile">Profile</string>
 
     <!-- Browse -->
     <string name="browse_subtitle">Find the right ride for your trip</string>

@@ -5,19 +5,17 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import com.example.karflex.LoginActivity
-import com.example.karflex.LocationActivity
-import com.example.karflex.RentalHistoryActivity
 import com.example.karflex.data.DatabaseHelper
 import com.example.karflex.databinding.FragmentProfileBinding
 import com.example.karflex.util.SessionManager
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
 /**
- * Tab Profile: menampilkan data user dan tombol navigasi.
- * Sudah berfungsi (data user, navigasi, logout).
+ * Profil user, tampil sebagai panel yang muncul dari bawah saat ikon profil
+ * di header Home ditekan. Menampilkan data user dan tombol Logout.
  */
-class ProfileFragment : Fragment() {
+class ProfileFragment : BottomSheetDialogFragment() {
 
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
@@ -38,12 +36,6 @@ class ProfileFragment : Fragment() {
         binding.tvUsername.text = user?.username.orEmpty()
         binding.tvPhone.text = user?.phoneNumber.orEmpty()
 
-        binding.btnHistory.setOnClickListener {
-            startActivity(Intent(context, RentalHistoryActivity::class.java))
-        }
-        binding.btnLocation.setOnClickListener {
-            startActivity(Intent(context, LocationActivity::class.java))
-        }
         binding.btnLogout.setOnClickListener {
             session.logout()
             startActivity(
