@@ -43,7 +43,7 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.cardview)
     implementation(libs.volley)
-    implementation(libs.play.services.maps)
+    implementation("org.maplibre.gl:android-sdk-opengl:13.6.1")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

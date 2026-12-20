@@ -16,7 +16,7 @@ class DatabaseHelper(context: Context) :
 
     companion object {
         private const val DB_NAME = "karflex.db"
-        private const val DB_VERSION = 1
+        private const val DB_VERSION = 2
 
         // Users
         const val T_USERS = "Users"
@@ -82,11 +82,15 @@ class DatabaseHelper(context: Context) :
                 $R_ID INTEGER PRIMARY KEY AUTOINCREMENT,
                 $R_VEHICLE_ID INTEGER NOT NULL,
                 $R_USER_ID INTEGER NOT NULL,
-                $R_DURATION INTEGER NOT NULL,
+                $R_DURATION INTEGER NOT NULL CHECK ($R_DURATION > 0),
                 $R_START TEXT NOT NULL,
-                $R_STATUS TEXT NOT NULL,
-                FOREIGN KEY ($R_VEHICLE_ID) REFERENCES $T_VEHICLE($V_ID),
-                FOREIGN KEY ($R_USER_ID) REFERENCES $T_USERS($U_ID)
+                $R_STATUS TEXT NOT NULL CHECK (
+                    $R_STATUS IN ('Active', 'Completed')
+                ),
+                FOREIGN KEY ($R_VEHICLE_ID)
+                    REFERENCES $T_VEHICLE($V_ID),
+                FOREIGN KEY ($R_USER_ID)
+                    REFERENCES $T_USERS($U_ID)
             )
             """.trimIndent()
         )
@@ -98,10 +102,6 @@ class DatabaseHelper(context: Context) :
         db.execSQL("DROP TABLE IF EXISTS $T_USERS")
         onCreate(db)
     }
-
-    // =====================================================================
-    // USERS  (Login & Register)
-    // =====================================================================
 
     /** @return true jika username sudah dipakai. */
     fun isUsernameTaken(username: String): Boolean {
