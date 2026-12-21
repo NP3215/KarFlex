@@ -6,7 +6,6 @@
     android:background="@color/kf_background"
     android:clipToPadding="false">
 
-    <!-- Dekorasi lingkaran lembut -->
     <ImageView
         android:layout_width="240dp"
         android:layout_height="240dp"

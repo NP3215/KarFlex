@@ -65,7 +65,6 @@
                 tools:text="Duration: 3 days" />
         </LinearLayout>
 
-        <!-- Warna teks status diatur lewat kode: hijau (Active) / abu-abu (Completed) -->
         <TextView
             android:id="@+id/tvStatus"
             android:layout_width="wrap_content"

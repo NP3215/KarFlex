@@ -30,7 +30,6 @@ class OtpActivity : AppCompatActivity() {
         userId = intent.getIntExtra(EXTRA_USER_ID, -1)
         expectedOtp = intent.getStringExtra(EXTRA_OTP).orEmpty()
 
-        // Halaman ini tidak boleh dibuka tanpa melewati Login
         if (userId == -1 || expectedOtp.isEmpty()) {
             finish()
             return

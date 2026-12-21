@@ -102,7 +102,6 @@
                 android:textColor="@color/kf_on_surface_variant"
                 tools:text="Comfortable family car." />
 
-            <!-- Form sewa (disembunyikan jika kendaraan sedang disewa) -->
             <LinearLayout
                 android:id="@+id/layoutRentForm"
                 android:layout_width="match_parent"

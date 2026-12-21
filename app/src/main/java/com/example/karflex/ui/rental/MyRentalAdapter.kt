@@ -8,13 +8,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.karflex.data.RentalItem
 import com.example.karflex.databinding.ItemMyRentalBinding
 import com.example.karflex.util.ImageUtil
-
-/**
- * Adapter daftar sewa aktif (layout: item_my_rental).
- * - Tombol Update menampilkan/menyembunyikan input durasi.
- * - Tombol Save memvalidasi durasi lalu memanggil [onSaveDuration].
- * - Tombol Cancel memanggil [onCancel] (dialog konfirmasi ditangani pemanggil).
- */
 class MyRentalAdapter(
     private val items: List<RentalItem>,
     private val onSaveDuration: (RentalItem, Int) -> Unit,
@@ -38,7 +31,6 @@ class MyRentalAdapter(
             tvDuration.text = "Duration: ${item.duration} days"
             ImageUtil.setVehicleImage(ivVehicle, item.image)
 
-            // Item bisa didaur ulang, jadi selalu mulai dari kondisi tertutup
             layoutEditDuration.visibility = View.GONE
             etDuration.text.clear()
 

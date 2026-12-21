@@ -10,11 +10,6 @@ import com.example.karflex.data.RentalItem
 import com.example.karflex.data.RentalStatus
 import com.example.karflex.databinding.ItemRentalHistoryBinding
 import com.example.karflex.util.ImageUtil
-
-/**
- * Adapter riwayat sewa (layout: item_rental_history).
- * Status Active berwarna hijau, Completed berwarna abu-abu.
- */
 class RentalHistoryAdapter : RecyclerView.Adapter<RentalHistoryAdapter.ViewHolder>() {
 
     class ViewHolder(val binding: ItemRentalHistoryBinding) : RecyclerView.ViewHolder(binding.root)

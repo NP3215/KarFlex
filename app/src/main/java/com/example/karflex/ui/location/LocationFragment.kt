@@ -53,14 +53,12 @@ class LocationFragment : Fragment() {
                     106.781592
                 )
 
-                // Add KarFlex store marker
                 map.addMarker(
                     MarkerOptions()
                         .position(storeLocation)
                         .title("KarFlex")
                 )
 
-                // Center the camera on the store
                 val cameraPosition =
                     CameraPosition.Builder()
                         .target(storeLocation)

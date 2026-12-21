@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo KarFlex: mobil putih di dalam kotak hijau membulat, lampu kuning. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="96dp"
     android:height="96dp"
@@ -11,22 +10,18 @@
         android:pathData="M7,0H17A7,7 0 0 1 24,7V17A7,7 0 0 1 17,24H7A7,7 0 0 1 0,17V7A7,7 0 0 1 7,0Z" />
 
     <group android:translateY="-1.4">
-        <!-- Badan mobil -->
         <path
             android:fillColor="@color/white"
             android:pathData="M5,13.5L6.6,9.5C6.8,9 7.3,8.6 7.9,8.6L16.1,8.6C16.7,8.6 17.2,9 17.4,9.5L19,13.5L19,16.5C19,16.8 18.8,17 18.5,17L5.5,17C5.2,17 5,16.8 5,16.5Z" />
-        <!-- Kaca -->
         <path
             android:fillColor="@color/kf_primary"
             android:pathData="M8.2,10L15.8,10L16.8,12.4L7.2,12.4Z" />
-        <!-- Lampu -->
         <path
             android:fillColor="@color/kf_secondary"
             android:pathData="M7,14.6m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
         <path
             android:fillColor="@color/kf_secondary"
             android:pathData="M17,14.6m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
-        <!-- Roda -->
         <path
             android:fillColor="@color/white"
             android:strokeColor="@color/kf_primary"

@@ -71,7 +71,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Muncul saat tombol Update ditekan -->
         <LinearLayout
             android:id="@+id/layoutEditDuration"
             android:layout_width="match_parent"

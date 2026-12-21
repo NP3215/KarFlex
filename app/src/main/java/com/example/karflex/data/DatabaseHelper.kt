@@ -6,11 +6,6 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import java.time.LocalDate
-
-/**
- * Satu-satunya pintu akses SQLite untuk seluruh aplikasi.
- * Tabel mengikuti ERD di soal: Users, Vehicle, Rentals.
- */
 class DatabaseHelper(context: Context) :
     SQLiteOpenHelper(context.applicationContext, DB_NAME, null, DB_VERSION) {
 
@@ -103,14 +98,12 @@ class DatabaseHelper(context: Context) :
         onCreate(db)
     }
 
-    /** @return true jika username sudah dipakai. */
     fun isUsernameTaken(username: String): Boolean {
         readableDatabase.rawQuery(
             "SELECT 1 FROM $T_USERS WHERE $U_USERNAME = ?", arrayOf(username)
         ).use { return it.moveToFirst() }
     }
 
-    /** @return UserID baru, atau -1 jika gagal. UserID auto-increment. */
     fun registerUser(username: String, password: String, phone: String): Long {
         val cv = ContentValues().apply {
             put(U_USERNAME, username)
@@ -120,7 +113,6 @@ class DatabaseHelper(context: Context) :
         return writableDatabase.insert(T_USERS, null, cv)
     }
 
-    /** @return User jika username + password cocok, selain itu null. */
     fun login(username: String, password: String): User? {
         readableDatabase.rawQuery(
             "SELECT * FROM $T_USERS WHERE $U_USERNAME = ? AND $U_PASSWORD = ?",
@@ -134,10 +126,6 @@ class DatabaseHelper(context: Context) :
         ).use { return if (it.moveToFirst()) it.toUser() else null }
     }
 
-    // =====================================================================
-    // VEHICLE  (Browse & Detail)
-    // =====================================================================
-
     fun isVehicleTableEmpty(): Boolean {
         readableDatabase.rawQuery("SELECT COUNT(*) FROM $T_VEHICLE", null).use {
             it.moveToFirst()
@@ -145,7 +133,6 @@ class DatabaseHelper(context: Context) :
         }
     }
 
-    /** Dipakai setelah parse JSON. REPLACE supaya aman kalau dipanggil ulang. */
     fun insertVehicle(v: Vehicle): Long {
         val cv = ContentValues().apply {
             put(V_ID, v.vehicleId)
@@ -162,7 +149,6 @@ class DatabaseHelper(context: Context) :
         )
     }
 
-    /** Simpan banyak kendaraan sekaligus dalam satu transaksi. */
     fun insertVehicles(list: List<Vehicle>) {
         val db = writableDatabase
         db.beginTransaction()
@@ -188,10 +174,6 @@ class DatabaseHelper(context: Context) :
         ).use { return if (it.moveToFirst()) it.toVehicle() else null }
     }
 
-    /**
-     * Kendaraan dianggap "rented out" jika ada Rental berstatus Active
-     * dari user mana pun. Status kadaluarsa dirapikan dulu.
-     */
     fun isVehicleRented(vehicleId: Int): Boolean {
         completeExpiredRentals()
         readableDatabase.rawQuery(
@@ -200,11 +182,6 @@ class DatabaseHelper(context: Context) :
         ).use { return it.moveToFirst() }
     }
 
-    // =====================================================================
-    // RENTALS  (Rent, My Rental, History)
-    // =====================================================================
-
-    /** Insert transaksi baru, status awal Active. startDate format yyyy-MM-dd. */
     fun insertRental(vehicleId: Int, userId: Int, duration: Int, startDate: String): Long {
         val cv = ContentValues().apply {
             put(R_VEHICLE_ID, vehicleId)
@@ -216,10 +193,6 @@ class DatabaseHelper(context: Context) :
         return writableDatabase.insert(T_RENTALS, null, cv)
     }
 
-    /**
-     * Ubah Active -> Completed jika hari ini sudah melewati
-     * startDate + duration. Panggil sebelum menampilkan data rental.
-     */
     fun completeExpiredRentals() {
         val db = writableDatabase
         val today = LocalDate.now()
@@ -248,7 +221,6 @@ class DatabaseHelper(context: Context) :
         }
     }
 
-    /** Daftar sewa Active milik user (untuk tab My Rental). */
     fun getActiveRentals(userId: Int): List<RentalItem> {
         completeExpiredRentals()
         return queryRentalItems(
@@ -257,10 +229,6 @@ class DatabaseHelper(context: Context) :
         )
     }
 
-    /**
-     * Riwayat sewa user (Active + Completed), terbaru ke terlama.
-     * [vehicleNameFilter] memfilter berdasarkan nama kendaraan (boleh kosong).
-     */
     fun getRentalHistory(userId: Int, vehicleNameFilter: String = ""): List<RentalItem> {
         completeExpiredRentals()
         return if (vehicleNameFilter.isBlank()) {
@@ -273,20 +241,14 @@ class DatabaseHelper(context: Context) :
         }
     }
 
-    /** @return jumlah baris yang berubah (1 jika berhasil). */
     fun updateRentalDuration(rentalId: Int, newDuration: Int): Int {
         val cv = ContentValues().apply { put(R_DURATION, newDuration) }
         return writableDatabase.update(T_RENTALS, cv, "$R_ID = ?", arrayOf(rentalId.toString()))
     }
 
-    /** Hapus fisik dari database. */
     fun deleteRental(rentalId: Int): Int {
         return writableDatabase.delete(T_RENTALS, "$R_ID = ?", arrayOf(rentalId.toString()))
     }
-
-    // =====================================================================
-    // Helper internal
-    // =====================================================================
 
     private fun queryRentalItems(where: String, args: Array<String>): List<RentalItem> {
         val sql = """

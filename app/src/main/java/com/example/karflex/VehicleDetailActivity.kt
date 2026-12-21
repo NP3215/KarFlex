@@ -108,7 +108,6 @@ class VehicleDetailActivity : AppCompatActivity() {
             return
         }
 
-        // Check again in case another rental was created
         if (db.isVehicleRented(vehicleId)) {
             toast("This vehicle is already rented")
             binding.layoutRentForm.visibility = View.GONE

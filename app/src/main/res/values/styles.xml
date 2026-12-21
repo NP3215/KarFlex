@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- ===== Teks (font sistem, tanpa font khusus) ===== -->
     <style name="TextAppearance.KarFlex.Title" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="android:textSize">26sp</item>
         <item name="android:textStyle">bold</item>
@@ -42,16 +41,12 @@
         <item name="android:textColor">@color/kf_on_surface</item>
     </style>
 
-    <!-- ===== Komponen ===== -->
-
-    <!-- Toolbar menyatu dengan latar halaman -->
     <style name="Widget.KarFlex.Toolbar" parent="Widget.Material3.Toolbar">
         <item name="android:background">@color/kf_background</item>
         <item name="titleTextAppearance">@style/TextAppearance.KarFlex.ToolbarTitle</item>
         <item name="navigationIconTint">@color/kf_on_surface</item>
     </style>
 
-    <!-- Kolom input membulat (tetap EditText biasa) -->
     <style name="Widget.KarFlex.EditText" parent="Widget.AppCompat.EditText">
         <item name="android:background">@drawable/bg_input</item>
         <item name="android:minHeight">52dp</item>
@@ -65,7 +60,6 @@
         <item name="android:importantForAutofill">no</item>
     </style>
 
-    <!-- Tombol utama: hijau penuh -->
     <style name="Widget.KarFlex.Button" parent="Widget.Material3.Button">
         <item name="android:minHeight">54dp</item>
         <item name="android:textSize">16sp</item>
@@ -74,7 +68,6 @@
         <item name="cornerRadius">14dp</item>
     </style>
 
-    <!-- Tombol sekunder: garis hijau -->
     <style name="Widget.KarFlex.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">52dp</item>
         <item name="android:textSize">15sp</item>
@@ -86,13 +79,11 @@
         <item name="cornerRadius">14dp</item>
     </style>
 
-    <!-- Tombol berbahaya (Cancel, Logout) -->
     <style name="Widget.KarFlex.Button.Danger" parent="Widget.KarFlex.Button.Outlined">
         <item name="android:textColor">@color/kf_danger</item>
         <item name="strokeColor">@color/kf_danger</item>
     </style>
 
-    <!-- Kartu putih dengan garis tipis, tanpa bayangan -->
     <style name="Widget.KarFlex.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">@color/white</item>
         <item name="cardCornerRadius">20dp</item>

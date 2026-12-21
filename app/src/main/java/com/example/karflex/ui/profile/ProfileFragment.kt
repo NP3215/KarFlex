@@ -11,10 +11,6 @@ import com.example.karflex.databinding.FragmentProfileBinding
 import com.example.karflex.util.SessionManager
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-/**
- * Profil user, tampil sebagai panel yang muncul dari bawah saat ikon profil
- * di header Home ditekan. Menampilkan data user dan tombol Logout.
- */
 class ProfileFragment : BottomSheetDialogFragment() {
 
     private var _binding: FragmentProfileBinding? = null

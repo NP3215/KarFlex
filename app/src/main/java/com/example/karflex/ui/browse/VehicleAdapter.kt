@@ -10,11 +10,6 @@ import com.example.karflex.data.Vehicle
 import com.example.karflex.databinding.ItemVehicleBinding
 import com.example.karflex.util.ImageUtil
 import com.example.karflex.util.toRupiah
-
-/**
- * Adapter daftar kendaraan (layout: item_vehicle).
- * Kartu berwarna merah jika id kendaraan ada di [rentedIds].
- */
 class VehicleAdapter(
     private val items: List<Vehicle>,
     private val rentedIds: Set<Int>,
@@ -40,7 +35,6 @@ class VehicleAdapter(
 
             val rented = vehicle.vehicleId in rentedIds
             val ctx = root.context
-            // Rented-out vehicles: red card, red outline, and a text badge (never colour alone)
             root.setCardBackgroundColor(
                 if (rented) ContextCompat.getColor(ctx, R.color.kf_rented_card)
                 else ContextCompat.getColor(ctx, R.color.white)

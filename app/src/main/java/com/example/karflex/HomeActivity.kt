@@ -11,11 +11,6 @@ import com.example.karflex.ui.profile.ProfileFragment
 import com.example.karflex.ui.rental.MyRentalFragment
 import com.example.karflex.ui.rental.RentalHistoryFragment
 import com.example.karflex.util.applySystemBarsPadding
-
-/**
- * Halaman utama. Bottom Navigation: Browse, My Rental, Rental History, Store Location.
- * Profil dibuka lewat ikon di kanan atas header.
- */
 class HomeActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityHomeBinding
@@ -45,7 +40,6 @@ class HomeActivity : AppCompatActivity() {
             true
         }
 
-        // Tab awal: Browse (hanya saat pertama dibuka, bukan setelah rotasi layar)
         if (savedInstanceState == null) {
             binding.bottomNav.selectedItemId = R.id.nav_browse
         }

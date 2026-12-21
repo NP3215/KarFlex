@@ -5,11 +5,6 @@ import android.os.Build
 import android.telephony.SmsManager
 
 object SmsHelper {
-
-    /**
-     * Mengirim SMS teks. Permission SEND_SMS harus sudah diberikan sebelum memanggil ini.
-     * @return true jika perintah kirim berhasil dijalankan.
-     */
     @Suppress("DEPRECATION")
     fun send(context: Context, phoneNumber: String, message: String): Boolean {
         return try {

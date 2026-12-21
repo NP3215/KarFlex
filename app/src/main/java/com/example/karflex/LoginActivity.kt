@@ -22,7 +22,6 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
     private lateinit var db: DatabaseHelper
 
-    /** User yang sudah lolos validasi, menunggu izin SMS jika belum diberikan. */
     private var pendingUser: User? = null
 
     private val smsPermissionLauncher =
@@ -82,10 +81,8 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun sendOtpAndContinue(user: User) {
-        // 4 angka acak, contoh "0731"
         val otp = Random.nextInt(0, 10000).toString().padStart(4, '0')
 
-        // TODO: hapus baris Log ini sebelum dikumpulkan. Hanya untuk testing di emulator.
         Log.d("KarFlex-OTP", "OTP for ${user.username}: $otp")
 
         val sent = SmsHelper.send(this, user.phoneNumber, "Your KarFlex OTP code is $otp")

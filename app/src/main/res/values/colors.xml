@@ -3,7 +3,6 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- KarFlex Fresh: hijau segar + kuning matahari di atas putih kehijauan. Terang saja. -->
     <color name="kf_primary">#0C9B57</color>
     <color name="kf_on_primary">#FFFFFF</color>
     <color name="kf_primary_container">#DDF5E7</color>
@@ -23,11 +22,9 @@
     <color name="kf_outline">#A9C2B4</color>
     <color name="kf_outline_variant">#DCEBE2</color>
 
-    <!-- Hijau lebih tua khusus untuk teks (tautan, harga) agar kontras terbaca -->
     <color name="kf_link">#087A44</color>
     <color name="kf_sun_soft">#FFF1C2</color>
 
-    <!-- Warna fungsional -->
     <color name="kf_rented_card">#FFE9E9</color>
     <color name="kf_rented">#E5484D</color>
     <color name="kf_danger">#C92A2A</color>

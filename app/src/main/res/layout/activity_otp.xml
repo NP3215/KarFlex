@@ -75,7 +75,6 @@
                         android:text="@string/label_otp"
                         android:textAppearance="@style/TextAppearance.KarFlex.Label" />
 
-                    <!-- Kolom OTP: polos dan kecil, sama seperti kolom input lain -->
                     <EditText
                         android:id="@+id/etOtp"
                         style="@style/Widget.KarFlex.EditText"

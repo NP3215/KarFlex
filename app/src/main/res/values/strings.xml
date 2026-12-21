@@ -1,14 +1,12 @@
 <resources>
     <string name="app_name">KarFlex</string>
 
-    <!-- Label form -->
     <string name="label_username">Username</string>
     <string name="label_password">Password</string>
     <string name="label_phone">Phone number</string>
     <string name="label_otp">OTP code</string>
     <string name="label_duration">Duration (days)</string>
 
-    <!-- Login -->
     <string name="login_title">Welcome back</string>
     <string name="login_subtitle">Log in to continue renting</string>
     <string name="hint_username">Enter your username</string>
@@ -17,19 +15,16 @@
     <string name="btn_login">Login</string>
     <string name="link_to_register">Don\'t have an account? Register here!</string>
 
-    <!-- Register -->
     <string name="register_title">Create account</string>
     <string name="register_subtitle">Register to start renting</string>
     <string name="btn_register">Register</string>
     <string name="link_to_login">Already has an account? Log in here</string>
 
-    <!-- OTP -->
     <string name="otp_title">Verify your phone</string>
     <string name="otp_subtitle">Enter the 4-digit code we sent to your phone by SMS</string>
     <string name="hint_otp">4-digit code</string>
     <string name="btn_verify">Verify</string>
 
-    <!-- Bottom navigation -->
     <string name="nav_browse">Browse</string>
     <string name="nav_rental">My Rental</string>
     <string name="nav_profile">Profile</string>
@@ -37,11 +32,9 @@
     <string name="nav_location">Location</string>
     <string name="cd_profile">Profile</string>
 
-    <!-- Browse -->
     <string name="browse_subtitle">Find the right ride for your trip</string>
     <string name="browse_empty">No vehicles available yet</string>
 
-    <!-- My Rental -->
     <string name="my_rental_title">My Rental</string>
     <string name="my_rental_subtitle">Your active rentals</string>
     <string name="my_rental_empty">You have no active rentals</string>
@@ -50,24 +43,20 @@
     <string name="btn_save">Save</string>
     <string name="hint_duration">Duration (days)</string>
 
-    <!-- Profile -->
     <string name="profile_title">Profile</string>
     <string name="btn_rental_history">Rental History</string>
     <string name="btn_store_location">Store Location</string>
     <string name="btn_logout">Logout</string>
 
-    <!-- Vehicle detail -->
     <string name="detail_title">Vehicle Detail</string>
     <string name="badge_rented">Rented out</string>
     <string name="rent_form_title">Rent this vehicle</string>
     <string name="btn_rent">Rent Now</string>
     <string name="rented_out_notice">This vehicle is currently rented out</string>
 
-    <!-- Rental history -->
     <string name="history_title">Rental History</string>
     <string name="hint_search">Search by vehicle name</string>
     <string name="history_empty">No rentals found</string>
 
-    <!-- Location -->
     <string name="location_title">Store Location</string>
 </resources>
