@@ -47,10 +47,8 @@ class RentalHistoryFragment : Fragment() {
 
         binding.rvHistory.adapter = adapter
 
-        // Display all rental history initially
         loadHistory("")
 
-        // Search whenever the user types
         binding.etSearch.doAfterTextChanged { text ->
             loadHistory(text?.toString().orEmpty())
         }
