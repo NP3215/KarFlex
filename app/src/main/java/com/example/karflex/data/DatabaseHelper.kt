@@ -13,14 +13,12 @@ class DatabaseHelper(context: Context) :
         private const val DB_NAME = "karflex.db"
         private const val DB_VERSION = 2
 
-        // Users
         const val T_USERS = "Users"
         const val U_ID = "UserID"
         const val U_USERNAME = "Username"
         const val U_PASSWORD = "Password"
         const val U_PHONE = "PhoneNumber"
 
-        // Vehicle
         const val T_VEHICLE = "Vehicle"
         const val V_ID = "VehicleID"
         const val V_MODEL = "ModelName"
@@ -31,7 +29,6 @@ class DatabaseHelper(context: Context) :
         const val V_IMAGE = "Image"
         const val V_DESC = "Description"
 
-        // Rentals
         const val T_RENTALS = "Rentals"
         const val R_ID = "RentalID"
         const val R_VEHICLE_ID = "VehicleID"

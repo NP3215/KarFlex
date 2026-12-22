@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Sama persis dengan values/themes.xml supaya aplikasi tetap terang
-         walaupun HP memakai mode gelap. Folder values-night boleh dihapus. -->
     <style name="Base.Theme.KarFlex" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/kf_primary</item>
         <item name="colorOnPrimary">@color/kf_on_primary</item>

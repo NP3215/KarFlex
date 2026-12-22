@@ -1,5 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Tema terang saja (tidak mengikuti mode gelap HP). -->
     <style name="Base.Theme.KarFlex" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/kf_primary</item>
         <item name="colorOnPrimary">@color/kf_on_primary</item>

@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.util.Log
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -82,8 +81,6 @@ class LoginActivity : AppCompatActivity() {
 
     private fun sendOtpAndContinue(user: User) {
         val otp = Random.nextInt(0, 10000).toString().padStart(4, '0')
-
-        Log.d("KarFlex-OTP", "OTP for ${user.username}: $otp")
 
         val sent = SmsHelper.send(this, user.phoneNumber, "Your KarFlex OTP code is $otp")
         if (!sent) {
